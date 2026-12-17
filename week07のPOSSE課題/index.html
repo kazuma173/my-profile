@@ -45,9 +45,19 @@
     doneBtn.className = "text-sm text-gray-500 hover:text-red-500";
 
     doneBtn.addEventListener("click", () => {
-        span.classList.toggle("line-through");
-        span.classList.toggle("text-gray-400");
-        });
+    // 完了状態にする
+    span.classList.add("line-through");
+    span.classList.add("text-gray-400");
+
+    // ボタンの表示を変更
+    doneBtn.disabled = true;
+    doneBtn.textContent = "完了！";
+
+    // 3秒後に削除
+    setTimeout(() => {
+        item.remove();
+    }, 3000);
+    });
         
         item.appendChild(span);
         item.appendChild(doneBtn);
